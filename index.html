@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>호냥호냥 커피콩 | 반려동물과 편안한 커피 한 잔</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="24시간 연중무휴 반려동물 카페 호냥호냥 커피콩. 반려동물과 소통하며 편안하게 커피 한 잔의 여유를 즐겨보세요.">
+    <meta property="og:title" content="호냥호냥 커피콩">
+    <meta property="og:description" content="반려동물과 편안한 커피 한 잔, 24시간 언제나 함께하는 소통 공간">
+    <meta property="og:type" content="website">
+    
+    <!-- Google Fonts (Pretendard & Gowun Dodum) -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --bg-mint-light: #f0f7f5; /* 연민트 연한 배경 */
+            --bg-mint-medium: #d8ece7; /* 연민트 중간 톤 */
+            --primary-blue: #4fa8de; /* 포인트 스카이블루 */
+            --primary-blue-dark: #0077b6; /* 딥 스카이블루 */
+            --text-dark: #2b2d42; /* 차콜 헤딩 */
+            --text-muted: #6c757d; /* 중간 회색 본문 */
+            --white: #ffffff;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-family-base: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            --font-family-title: 'Gowun Dodum', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            background-color: var(--bg-mint-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Common Layout Components */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 36px;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-smooth);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-blue-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .btn-kakao {
+            background-color: #fee500;
+            color: #191919;
+            box-shadow: 0 4px 12px rgba(254, 229, 0, 0.4);
+        }
+
+        .btn-kakao:hover {
+            background-color: #fada0a;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(254, 229, 0, 0.5);
+        }
+
+        /* Header / Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: rgba(240, 247, 245, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(216, 236, 231, 0.5);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-img {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid var(--primary-blue);
+        }
+
+        .logo-text {
+            font-family: var(--font-family-title);
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+        }
+
+        .badge-24h {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, var(--bg-mint-light) 0%, var(--bg-mint-medium) 100%);
+            padding: 80px 0 100px 0;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .hero-tag {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary-blue-dark);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+            background-color: rgba(79, 168, 222, 0.15);
+            padding: 6px 16px;
+            border-radius: 30px;
+        }
+
+        .hero-title {
+            font-family: var(--font-family-title);
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.25;
+            color: var(--text-dark);
+            margin-bottom: 24px;
+        }
+
+        .hero-title span {
+            color: var(--primary-blue);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            aspect-ratio: 4 / 3;
+            transform: rotate(1deg);
+            transition: var(--transition-smooth);
+        }
+
+        .hero-image-wrapper:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-image-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,0.15) 100%);
+        }
+
+        /* Section Headers */
+        .section-header {
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .section-tag {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .section-title {
+            font-family: var(--font-family-title);
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        /* Features Section */
+        .features {
+            background-color: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--bg-mint-light);
+            padding: 48px 36px;
+            border-radius: 24px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(216, 236, 231, 0.3);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background-color: var(--white);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(79, 168, 222, 0.3);
+        }
+
+        .feature-icon-box {
+            width: 80px;
+            height: 80px;
+            background-color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px auto;
+            color: var(--primary-blue);
+            font-size: 2rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-smooth);
+        }
+
+        .feature-card:hover .feature-icon-box {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .feature-title {
+            font-family: var(--font-family-title);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+
+        .feature-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* Order / Contact Section */
+        .order-info {
+            background-color: var(--bg-mint-light);
+        }
+
+        .order-content-wrapper {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 24px;
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-smooth);
+        }
+
+        .step-item:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .step-num {
+            width: 50px;
+            height: 50px;
+            background-color: var(--bg-mint-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: var(--primary-blue-dark);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .step-details h4 {
+            font-family: var(--font-family-title);
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .step-details p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, var(--white) 0%, var(--bg-mint-medium) 100%);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .info-card-title {
+            font-family: var(--font-family-title);
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .info-list-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .info-icon {
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            margin-top: 4px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .info-label {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .info-value a:hover {
+            color: var(--primary-blue-dark);
+            text-decoration: underline;
+        }
+
+        /* Instagram Feed Section */
+        .instagram-section {
+            background-color: var(--white);
+        }
+
+        /* Placeholder style for Instagram Feed */
+        .behold-placeholder {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .behold-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            box-shadow: var(--shadow-sm);
+            background-color: var(--bg-mint-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+        }
+
+        .behold-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(79, 168, 222, 0.05);
+            z-index: 1;
+            transition: var(--transition-smooth);
+        }
+
+        .behold-item:hover::before {
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .behold-item i.fa-instagram {
+            font-size: 2.5rem;
+            color: rgba(79, 168, 222, 0.3);
+            z-index: 2;
+            transition: var(--transition-smooth);
+        }
+
+        .behold-item:hover i.fa-instagram {
+            color: var(--white);
+            transform: scale(1.2);
+        }
+
+        .behold-item .hover-info {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            right: 0;
+            padding: 15px;
+            text-align: center;
+            color: var(--white);
+            font-weight: 700;
+            z-index: 3;
+            transition: var(--transition-smooth);
+            font-size: 0.9rem;
+        }
+
+        .behold-item:hover .hover-info {
+            bottom: 0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 80px 0 40px 0;
+            font-size: 0.95rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .footer-logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-logo-img {
+            width: 44px;
+            height: 44px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid var(--primary-blue);
+        }
+
+        .footer-logo-text {
+            font-family: var(--font-family-title);
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--white);
+        }
+
+        .footer-desc {
+            line-height: 1.7;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: var(--transition-smooth);
+        }
+
+        .social-link:hover {
+            background-color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+
+        .footer-title {
+            font-family: var(--font-family-title);
+            color: var(--white);
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--primary-blue);
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            padding-left: 5px;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-info-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .footer-info-icon {
+            color: var(--primary-blue);
+            margin-top: 4px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        /* Floating Contact Button */
+        .floating-contact {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            animation: bounce 3s infinite;
+        }
+
+        .btn-floating {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #fee500;
+            color: #191919;
+            box-shadow: 0 10px 25px rgba(254, 229, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-floating:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 12px 30px rgba(254, 229, 0, 0.7);
+        }
+
+        .floating-tooltip {
+            position: absolute;
+            right: 75px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-md);
+        }
+
+        .floating-tooltip::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 50%;
+            transform: translateY(-50%) rotate(45deg);
+            width: 12px;
+            height: 12px;
+            background-color: var(--text-dark);
+        }
+
+        .floating-contact:hover .floating-tooltip {
+            opacity: 1;
+            right: 70px;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(79, 168, 222, 0.7);
+            }
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(79, 168, 222, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(79, 168, 222, 0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-12px);
+            }
+            60% {
+                transform: translateY(-6px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .hero-content {
+                align-items: center;
+            }
+
+            .hero-title {
+                font-size: 2.6rem;
+            }
+
+            .hero-cta {
+                justify-content: center;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .order-content-wrapper {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .behold-placeholder {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section-padding {
+                padding: 60px 0;
+            }
+
+            .hero-title {
+                font-size: 2.1rem;
+            }
+
+            .behold-placeholder {
+                grid-template-columns: 1fr;
+            }
+
+            .floating-contact {
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .floating-tooltip {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container nav-wrapper">
+            <a href="#" class="logo-area">
+                <img src="./로고001.webp" alt="호냥호냥 커피콩 로고" class="logo-img" onerror="this.src='https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=100&h=100';">
+                <span class="logo-text">호냥호냥 커피콩</span>
+            </a>
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <span class="badge-24h"><i class="fa-regular fa-clock"></i> 24시간 운영</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="hero-tag">Healing with Pets</span>
+                <h1 class="hero-title">반려동물과<br><span>편안한 커피 한 잔</span></h1>
+                <p class="hero-subtitle">따뜻하고 아늑한 공간에서 귀여운 아이들과 교감하며 특별한 커피 타임을 가져보세요. 24시간 열려있는 소중한 힐링 아지트입니다.</p>
+                <div class="hero-cta">
+                    <a href="https://pf.kakao.com/_xgYexfX/chat" target="_blank" rel="noopener noreferrer" class="btn btn-kakao">
+                        <i class="fa-solid fa-comment"></i> 카카오톡 주문/문의
+                    </a>
+                    <a href="#features" class="btn btn-outline">서비스 소개</a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <img src="./cafe_hero.png" alt="호냥호냥 커피콩 카페 인테리어" class="hero-image" onerror="this.src='https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&q=80&w=800';">
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. 대표 상품/서비스 섹션 -->
+    <section id="features" class="features section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Value</span>
+                <h2 class="section-title">반려동물과 소통할 수 있는 커피숍</h2>
+            </div>
+            
+            <div class="features-grid">
+                <!-- 서비스 1 -->
+                <div class="feature-card">
+                    <div class="feature-icon-box">
+                        <i class="fa-solid fa-paw"></i>
+                    </div>
+                    <h3 class="feature-title">따뜻한 교감 공간</h3>
+                    <p class="feature-desc">아이들이 자유롭게 뛰놀고, 방문하시는 집사님들과도 다정하게 소통할 수 있는 안전하고 위생적인 교감 인테리어를 설계했습니다.</p>
+                </div>
+                <!-- 서비스 2 -->
+                <div class="feature-card">
+                    <div class="feature-icon-box">
+                        <i class="fa-solid fa-mug-hot"></i>
+                    </div>
+                    <h3 class="feature-title">스페셜티 커피</h3>
+                    <p class="feature-desc">엄선된 고급 커피 원두로 내린 풍미 깊은 커피와 함께, 오직 호냥호냥에서만 맛볼 수 있는 스페셜 시그니처 펫 음료도 준비되어 있습니다.</p>
+                </div>
+                <!-- 서비스 3 -->
+                <div class="feature-card">
+                    <div class="feature-icon-box">
+                        <i class="fa-regular fa-moon"></i>
+                    </div>
+                    <h3 class="feature-title">24시간 언제나</h3>
+                    <p class="feature-desc">바쁜 일상 속 시간 구애받지 않고 언제든 들러 힐링할 수 있도록 24시간 연중무휴로 정성스럽게 운영됩니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 주문 방법 / 연락처 안내 -->
+    <section class="order-info section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">How To Order</span>
+                <h2 class="section-title">주문 및 문의 방법</h2>
+            </div>
+            
+            <div class="order-content-wrapper">
+                <!-- 주문 단계 -->
+                <div class="steps-container">
+                    <div class="step-item">
+                        <div class="step-num">1</div>
+                        <div class="step-details">
+                            <h4>카카오톡 채널 추가</h4>
+                            <p>아래 링크 또는 '카카오톡 문의' 버튼을 통해 '호냥호냥 커피콩' 공식 채널을 추가해 주세요.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">2</div>
+                        <div class="step-details">
+                            <h4>채팅 문의 및 주문서 작성</h4>
+                            <p>채팅방에서 안내하는 메뉴판을 보신 후, 원하시는 음료 및 서비스 문의를 남겨주시면 빠르게 안내해 드립니다.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">3</div>
+                        <div class="step-details">
+                            <h4>이용권 예약 및 픽업 완료</h4>
+                            <p>주문이 완료되면 매장에서 준비된 음료와 함께 소중한 반려동물과의 시간을 즐기시면 됩니다.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 안내 요약 카드 -->
+                <div class="info-card">
+                    <h3 class="info-card-title"><i class="fa-solid fa-circle-info" style="color: var(--primary-blue)"></i> 매장 이용 안내</h3>
+                    <ul class="info-list">
+                        <li>
+                            <span class="info-label">운영 시간</span>
+                            <span class="info-value">365일 24시간 연중무휴</span>
+                        </li>
+                        <li>
+                            <span class="info-label">인스타그램</span>
+                            <span class="info-value">
+                                <a href="https://instagram.com/nunettine2026" target="_blank" rel="noopener noreferrer">@nunettine2026</a>
+                            </span>
+                        </li>
+                        <li>
+                            <span class="info-label">카카오톡 문의</span>
+                            <span class="info-value">
+                                <a href="https://pf.kakao.com/_xgYexfX/chat" target="_blank" rel="noopener noreferrer">호냥호냥 커피콩 채널 채팅</a>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 인스타그램 피드 (Behold 임베드 자리) -->
+    <section class="instagram-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Instagram</span>
+                <h2 class="section-title">호냥호냥 피드 보기</h2>
+            </div>
+            
+            <!-- 인스타그램 피드 영역 -->
+            <!-- 
+              [Behold 임베드 코드 삽입 위치]
+              나중에 Behold 임베드 스크립트와 태그가 확보되면 아래 .behold-placeholder 대신 넣어주세요.
+              예시: 
+              <div data-behold-id="YOUR_BEHOLD_ID"></div>
+              <script src="https://w.behold.so/widget.js" async defer></script>
+            -->
+            <div class="behold-placeholder">
+                <div class="behold-item">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span class="hover-info">@nunettine2026</span>
+                </div>
+                <div class="behold-item">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span class="hover-info">@nunettine2026</span>
+                </div>
+                <div class="behold-item">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span class="hover-info">@nunettine2026</span>
+                </div>
+                <div class="behold-item">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span class="hover-info">@nunettine2026</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 하단 및 연락처 버튼 -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <!-- 브랜드 소개 -->
+                <div class="footer-brand">
+                    <div class="footer-logo-area">
+                        <img src="./로고001.webp" alt="로고" class="footer-logo-img" onerror="this.src='https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=100&h=100';">
+                        <span class="footer-logo-text">호냥호냥 커피콩</span>
+                    </div>
+                    <p class="footer-desc">반려동물과 편안한 커피 한 잔을 마실 수 있는 힐링 가득한 아지트, 호냥호냥 커피콩입니다. 24시간 언제나 여러분을 반겨드립니다.</p>
+                    <div class="footer-socials">
+                        <a href="https://instagram.com/nunettine2026" class="social-link" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://pf.kakao.com/_xgYexfX/chat" class="social-link" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-solid fa-comment"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 빠른 링크 -->
+                <div>
+                    <h3 class="footer-title">둘러보기</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">홈으로</a></li>
+                        <li><a href="#features">서비스 소개</a></li>
+                        <li><a href="https://pf.kakao.com/_xgYexfX/chat" target="_blank" rel="noopener noreferrer">카카오톡 문의</a></li>
+                    </ul>
+                </div>
+
+                <!-- 상세 정보 -->
+                <div>
+                    <h3 class="footer-title">고객 센터</h3>
+                    <ul class="footer-info-list">
+                        <li class="footer-info-item">
+                            <i class="fa-solid fa-clock footer-info-icon"></i>
+                            <div>
+                                <strong style="color: var(--white); display: block;">운영시간</strong>
+                                365일 24시간 연중무휴
+                            </div>
+                        </li>
+                        <li class="footer-info-item">
+                            <i class="fa-solid fa-envelope footer-info-icon"></i>
+                            <div>
+                                <strong style="color: var(--white); display: block;">인스타그램 DM 문의</strong>
+                                @nunettine2026
+                            </div>
+                        </li>
+                        <li class="footer-info-item">
+                            <i class="fa-solid fa-message footer-info-icon"></i>
+                            <div>
+                                <strong style="color: var(--white); display: block;">카카오톡 채널</strong>
+                                <a href="https://pf.kakao.com/_xgYexfX/chat" target="_blank" rel="noopener noreferrer" style="color: var(--primary-blue);">채팅 바로가기</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 하단 카피라이트 -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 호냥호냥 커피콩. All rights reserved.</p>
+                <div style="display: flex; gap: 20px;">
+                    <a href="https://pf.kakao.com/_xgYexfX/chat" target="_blank" rel="noopener noreferrer" class="btn btn-kakao" style="padding: 10px 24px; font-size: 0.95rem;">
+                        <i class="fa-solid fa-comment"></i> 지금 문의하기
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 플로팅 카카오톡 상담 버튼 -->
+    <div class="floating-contact">
+        <span class="floating-tooltip">24시간 빠른 상담하기!</span>
+        <a href="https://pf.kakao.com/_xgYexfX/chat" target="_blank" rel="noopener noreferrer" class="btn-floating">
+            <i class="fa-solid fa-comment"></i>
+        </a>
+    </div>
+
+</body>
+</html>
